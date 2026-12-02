@@ -338,7 +338,9 @@ const translations = {
     "form.error": "Une erreur s'est produite. Réessayez ou écrivez-nous directement.",
 
     // Partners
+    "partners.label": "Réseau & Confiance",
     "partners.title": "Nos partenaires et les agences de location utilisant notre plateforme",
+    "partners.stat": "Adopté par des dizaines d’agences en Tunisie",
 
     // Footer
     "footer.copyright": "© 2026 Automedon par CherifCorp Technologies. Propulsant l'avenir de la mobilité.",
@@ -681,7 +683,9 @@ const translations = {
     "form.error": "Something went wrong. Please try again or email us directly.",
 
     // Partners
+    "partners.label": "Network & Trust",
     "partners.title": "Our partners and the rental car agencies using our platform",
+    "partners.stat": "Trusted by dozens of agencies across Tunisia",
 
     // Footer
     "footer.copyright": "© 2026 Automedon by CherifCorp Technologies. Powering the future of mobility.",
@@ -1024,7 +1028,9 @@ const translations = {
     "form.error": "حدث خطأ. أعد المحاولة أو راسلنا مباشرة.",
 
     // Partners
+    "partners.label": "شبكة الثقة والشركاء",
     "partners.title": "شركاؤنا ووكالات تأجير السيارات التي تستخدم منصتنا",
+    "partners.stat": "معتمد من عشرات الوكالات في كامل تونس",
 
     // Footer
     "footer.copyright": "© 2026 أوتوميدون من CherifCorp Technologies. ندعم مستقبل التنقل.",
