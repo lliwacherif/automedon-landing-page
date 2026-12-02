@@ -88,8 +88,9 @@ Line-height: 1.15 display / 1.6 body. Letter-spacing: −0.02em on display.
 - **Card:** White Smoke, hairline border, no glass.  
 - **Plan featured:** True Cobalt hairline + Imperial badge (Snow text), **no scale**.  
 - **Field:** Bright Snow fill, Imperial text, Cobalt ring on `:focus-visible`.  
-- **Nav:** fixed; Snow text over Imperial hero; Bright Snow bar after scroll. Collapse ≤900px.  
-- **Hero / Why / CTA / Footer:** Imperial inverse bands, Bright Snow type.
+- **Nav:** fixed; Snow text over Imperial hero; Bright Snow bar after scroll. Collapse ≤980px.  
+- **Hero / Automedon Shield / Why / CTA / Footer:** Imperial inverse bands, Bright Snow type.  
+- **Facture Pro Specimen:** Bright Snow A4 sheet inside White Smoke frame (`--true-cobalt` hairline), tabular numerals, live `TTC ⇄ HT` and `2 DT/j` rental stamp controls.
 
 ## 8. Do's and Don'ts
 

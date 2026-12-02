@@ -28,8 +28,22 @@
     <meta name="twitter:description" content="Le systeme d'exploitation tout-en-un pour les agences de location de voitures en Tunisie." />
     <meta name="twitter:image" content="assets/images/logo/Automedon%20logo.jpg" />
     <meta name="twitter:image:alt" content="Automedon — Logo" />
+    <meta name="theme-color" content="#132571" />
 
-    <link rel="shortcut icon" href="assets/images/logo/Logo%20Automedon%20for%20the%20website.png" type="image/png" />
+    <script>
+      (function () {
+        try {
+          var l = localStorage.getItem('language');
+          if (l === 'ar' || l === 'en' || l === 'fr') {
+            document.documentElement.lang = l;
+            document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+          }
+        } catch (_) {}
+      })();
+    </script>
+
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/images/logo/favicon-64.png" />
+    <link rel="preload" as="image" href="assets/images/devices/automedon-imac.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -44,14 +58,15 @@
       <div class="container">
         <div class="nav-inner">
           <a class="nav-brand" href="#home">
-            <img src="assets/images/logo/Automedon%20logo%20no%20text.png" alt="Automedon" />
+            <img src="assets/images/logo/automedon-mark-96.png" alt="Automedon" width="48" height="48" decoding="async" />
             <span>Automedon</span>
           </a>
 
-          <nav>
+          <nav aria-label="Navigation principale" data-i18n-aria="nav.main">
             <ul class="nav-links" id="navLinks">
               <li><a href="#home" data-i18n="nav.home" aria-current="page">Accueil</a></li>
-              <li><a href="#einvoice" data-i18n="nav.einvoice">2027</a></li>
+              <li><a href="#aethon" data-i18n="nav.ai">IA &amp; Shield</a></li>
+              <li><a href="#einvoice" data-i18n="nav.einvoice">Facturation</a></li>
               <li><a href="#demos" data-i18n="nav.demos">Démos</a></li>
               <li><a href="#features" data-i18n="nav.features">Fonctionnalités</a></li>
               <li><a href="#pricing" data-i18n="nav.pricing">Tarifs</a></li>
@@ -62,16 +77,16 @@
 
           <div class="nav-right">
             <div class="lang-wrap">
-              <button class="lang-btn" id="langSwitcher" aria-label="Change language" aria-haspopup="listbox" aria-expanded="false">
-                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+              <button class="lang-btn" id="langSwitcher" type="button" aria-label="Change language" aria-haspopup="listbox" aria-expanded="false">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
               </button>
-              <div class="lang-dropdown" id="langDropdown">
-                <button class="lang-option" data-lang="fr">Français</button>
-                <button class="lang-option" data-lang="en">English</button>
-                <button class="lang-option" data-lang="ar">العربية</button>
+              <div class="lang-dropdown" id="langDropdown" role="listbox" aria-label="Langue">
+                <button class="lang-option" type="button" role="option" data-lang="fr">Français</button>
+                <button class="lang-option" type="button" role="option" data-lang="en">English</button>
+                <button class="lang-option" type="button" role="option" data-lang="ar">العربية</button>
               </div>
             </div>
-            <a class="nav-cta" href="#contact-demo" aria-label="Réserver une Démo" title="Réserver une Démo">
+            <a class="nav-cta" href="#contact-demo" data-i18n-aria="nav.bookdemo" aria-label="Réserver une Démo" title="Réserver une Démo">
               <svg class="nav-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
                 <line x1="3" y1="9.5" x2="21" y2="9.5" />
@@ -81,7 +96,7 @@
               </svg>
               <span data-i18n="nav.bookdemo">Réserver une Démo</span>
             </a>
-            <button class="mobile-toggle" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+            <button class="mobile-toggle" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
           </div>
         </div>
       </div>
@@ -90,14 +105,15 @@
     <main id="main">
       <!-- ====== HERO ====== -->
       <section class="hero" id="home">
-        <video class="hero-bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+        <video class="hero-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
           <source src="assets/images/videos/Futuristic_Car_Ad_Video.mp4" type="video/mp4" />
         </video>
         <div class="container">
           <div class="reveal">
             <div class="hero-badge">Automedon</div>
-            <h1 data-i18n="hero.title">
-              Gérez Votre Agence. <span class="gradient">Multipliez Vos Revenus.</span>
+            <h1>
+              <span data-i18n="hero.title.main">Gérez Votre Agence.</span>
+              <span class="gradient" data-i18n="hero.title.accent">Multipliez Vos Revenus.</span>
             </h1>
             <p class="hero-sub" data-i18n="hero.subtitle">
               Arrêtez de gérer votre entreprise avec des feuilles de calcul. Automatisez les réservations, suivez l'état des véhicules et développez votre flotte avec Automedon.
@@ -193,26 +209,104 @@
         </div>
       </section>
 
-      <!-- ====== AETHON ====== -->
+      <!-- ====== AETHON & AUTOMEDON SHIELD ====== -->
       <section class="section aethon-section" id="aethon" aria-labelledby="aethon-title">
-        <div class="container aethon-grid">
-          <div class="aethon-intro">
-            <h2 class="section-title aethon-title" id="aethon-title" data-i18n="aethon.title">AETHON, l’IA au cœur d’Automedon</h2>
-            <p class="section-desc aethon-desc" data-i18n="aethon.description">Posez vos questions en langage naturel. AETHON s’appuie sur les données de votre agence dans tous les modules d’Automedon, des réservations et de la flotte à la maintenance et aux finances.</p>
+        <div class="container">
+          <div class="aethon-grid">
+            <div class="aethon-intro reveal">
+              <p class="section-label" data-i18n="aethon.label">Intelligence &amp; Sécurité</p>
+              <h2 class="section-title aethon-title" id="aethon-title" data-i18n="aethon.title">AETHON, l’IA au cœur d’Automedon</h2>
+              <p class="section-desc aethon-desc" data-i18n="aethon.description">Posez vos questions en langage naturel. AETHON s’appuie en temps réel sur les données de votre agence dans tous les modules d’Automedon — des réservations et de la flotte à la maintenance et aux finances.</p>
+            </div>
+
+            <div class="aethon-visual reveal">
+              <div class="aethon-orb" aria-hidden="true">
+                <img class="aethon-logo" src="assets/images/logo/aethon-logo.webp" alt="" width="800" height="800" loading="lazy" decoding="async" />
+              </div>
+              <div class="aethon-console" aria-live="polite">
+                <div class="aethon-console-bar">
+                  <span class="aethon-console-brand">AETHON</span>
+                  <span class="aethon-shield-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    <span data-i18n="shield.chip">Protégé par Automedon Shield</span>
+                  </span>
+                </div>
+                <p class="aethon-console-q" id="aethonConsoleQ" data-i18n="aethon.question.availability">Quels véhicules sont disponibles demain ?</p>
+                <p class="aethon-console-a" id="aethonConsoleA" data-i18n="aethon.answer.availability">5 véhicules prêts demain dès 08:00 — dont 2 Volkswagen Golf 8 et 1 Peugeot 308 révisées, aucun conflit de planning.</p>
+              </div>
+            </div>
+
+            <div class="aethon-examples reveal">
+              <h3 class="aethon-examples-title" data-i18n="aethon.examples">Testez une question métier</h3>
+              <div class="aethon-questions" role="group" data-i18n-aria="aethon.examples" aria-label="Exemples de questions">
+                <button type="button" class="aethon-q-btn is-active" data-q-key="aethon.question.availability" data-a-key="aethon.answer.availability" aria-pressed="true">
+                  <span class="aethon-q-icon" aria-hidden="true">→</span>
+                  <span data-i18n="aethon.question.availability">Quels véhicules sont disponibles demain ?</span>
+                </button>
+                <button type="button" class="aethon-q-btn" data-q-key="aethon.question.maintenance" data-a-key="aethon.answer.maintenance" aria-pressed="false">
+                  <span class="aethon-q-icon" aria-hidden="true">→</span>
+                  <span data-i18n="aethon.question.maintenance">Quels entretiens sont prévus cette semaine ?</span>
+                </button>
+                <button type="button" class="aethon-q-btn" data-q-key="aethon.question.invoices" data-a-key="aethon.answer.invoices" aria-pressed="false">
+                  <span class="aethon-q-icon" aria-hidden="true">→</span>
+                  <span data-i18n="aethon.question.invoices">Quelles factures restent à régler ?</span>
+                </button>
+              </div>
+              <a class="btn btn-primary" href="#contact-demo" data-i18n="aethon.cta">Voir AETHON en démo</a>
+            </div>
           </div>
 
-          <div class="aethon-visual">
-            <img class="aethon-logo" src="assets/images/logo/aethon-logo.webp" alt="" width="800" height="800" loading="lazy" decoding="async" />
-          </div>
+          <!-- Automedon Shield Architecture Band -->
+          <div class="shield-panel reveal" aria-labelledby="shield-title">
+            <div class="shield-header">
+              <div class="shield-emblem" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M24 4L8 10v13c0 11.2 6.8 18.9 16 21 9.2-2.1 16-9.8 16-21V10L24 4z" />
+                  <path d="M24 10l-10 3.8v9.2c0 7.4 4.3 12.8 10 14.4 5.7-1.6 10-7 10-14.4V13.8L24 10z" opacity=".55" />
+                  <rect x="19" y="21" width="10" height="8" rx="2" />
+                  <path d="M21 21v-2.5a3 3 0 016 0V21" />
+                </svg>
+              </div>
+              <div class="shield-copy">
+                <span class="shield-badge" data-i18n="shield.badge">Automedon Shield™ · Sécurité Avancée</span>
+                <h3 class="shield-title" id="shield-title" data-i18n="shield.title">Une couche de sécurité multicouche conçue pour protéger toutes les données de votre agence</h3>
+                <p class="shield-desc" data-i18n="shield.description">Vos contrats, pièces d’identité clients, tarifs et revenus sont votre actif le plus précieux. Automedon Shield verrouille chaque opération et encadre AETHON pour garantir une confidentialité absolue.</p>
+              </div>
+            </div>
 
-          <div class="aethon-examples">
-            <h3 class="aethon-examples-title" data-i18n="aethon.examples">Exemples de questions</h3>
-            <ul class="aethon-questions" role="list">
-              <li data-i18n="aethon.question.availability">Quels véhicules sont disponibles demain ?</li>
-              <li data-i18n="aethon.question.maintenance">Quels entretiens sont prévus cette semaine ?</li>
-              <li data-i18n="aethon.question.invoices">Quelles factures restent à régler ?</li>
-            </ul>
-            <a class="btn btn-primary" href="#contact-demo" data-i18n="aethon.cta">Voir AETHON en démo</a>
+            <div class="shield-pillars">
+              <article class="shield-pillar">
+                <div class="shield-pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                </div>
+                <h4 data-i18n="shield.p1.title">Chiffrement de Bout en Bout</h4>
+                <p data-i18n="shield.p1.desc">Protection cryptographique avancée en transit et au repos pour vos contrats, factures, CIN et permis clients.</p>
+              </article>
+
+              <article class="shield-pillar">
+                <div class="shield-pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 6v6c0 5.5 3.4 10.3 8 12 4.6-1.7 8-6.5 8-12V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <h4 data-i18n="shield.p2.title">Isolation Stricte par Agence</h4>
+                <p data-i18n="shield.p2.desc">Cloisonnement hermétique de votre base de données : votre flotte, vos clients et votre chiffre d’affaires restent 100% isolés.</p>
+              </article>
+
+              <article class="shield-pillar">
+                <div class="shield-pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+                </div>
+                <h4 data-i18n="shield.p3.title">IA Privée · Zéro Fuite</h4>
+                <p data-i18n="shield.p3.desc">AETHON analyse uniquement vos données autorisées, sans aucun partage tiers ni entraînement de modèles externes.</p>
+              </article>
+
+              <article class="shield-pillar">
+                <div class="shield-pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+                </div>
+                <h4 data-i18n="shield.p4.title">Accès par Rôle &amp; Traçabilité</h4>
+                <p data-i18n="shield.p4.desc">Permissions granulaires (gérant, agent comptoir, comptable) et journalisation complète des opérations sensibles.</p>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -255,27 +349,129 @@
         </div>
       </section>
 
-      <!-- ====== E-INVOICING 2027 ====== -->
-      <section class="section einvoice-section" id="einvoice">
+      <!-- ====== FACTURE PRO & E-INVOICING 2027 ====== -->
+      <section class="section einvoice-section" id="einvoice" aria-labelledby="einvoice-title">
         <div class="container">
           <div class="einvoice-grid">
             <div class="einvoice-content">
-              <div class="section-label reveal" data-i18n="einvoice.label">Conformité Fiscale</div>
-              <h2 class="section-title reveal" data-i18n="einvoice.title">Soyez Prêts pour la Facturation Électronique 2027</h2>
-              <p class="section-desc einvoice-desc reveal" data-i18n="einvoice.subtitle">La Tunisie passe à la facturation électronique obligatoire. Automedon vous accompagne dès aujourd'hui pour rester conforme, sans stress ni surprise de dernière minute.</p>
+              <div class="section-label reveal" data-i18n="einvoice.label">Facture Pro · Référence N°1 en Tunisie</div>
+              <h2 class="section-title reveal" id="einvoice-title" data-i18n="einvoice.title">Le Système de Facturation N°1 en Tunisie pour les Agences de Location</h2>
+              <p class="section-desc einvoice-desc reveal" data-i18n="einvoice.subtitle">Pensé au millime près pour les loueurs de voitures en Tunisie — et déjà prêt pour la facturation électronique obligatoire 2027 (TTN / El Fatoora). Passez d’un contrat ou d’un compte société à une facture irréprochable en quelques secondes.</p>
               <ul class="einvoice-list reveal">
-                <li><span class="feat-icon"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span><span data-i18n="einvoice.point1">Factures générées automatiquement au format conforme</span></li>
-                <li><span class="feat-icon"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span><span data-i18n="einvoice.point2">Archivage numérique sécurisé, accessible à tout moment</span></li>
-                <li><span class="feat-icon"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span><span data-i18n="einvoice.point3">Mises à jour automatiques dès l'évolution de la réglementation</span></li>
-                <li><span class="feat-icon"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span><span data-i18n="einvoice.point4">Zéro paperasse, zéro risque de non-conformité</span></li>
+                <li>
+                  <span class="feat-icon" aria-hidden="true"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                  <div>
+                    <strong class="einvoice-point-title" data-i18n="einvoice.point1.title">Fiscalité Location Tunisienne 100% Native</strong>
+                    <span data-i18n="einvoice.point1">Calcul automatique au millime près : TVA 19%, Timbre Fiscal (1,000 DT), Frais de timbre location (2 DT/jour) et Matricule Fiscal.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="feat-icon" aria-hidden="true"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                  <div>
+                    <strong class="einvoice-point-title" data-i18n="einvoice.point2.title">Calcul Inverse TTC ⇄ HT &amp; Multi-Contrats B2B</strong>
+                    <span data-i18n="einvoice.point2">Saisissez votre tarif convenu en TTC ou en HT et regroupez une ou plusieurs réservations sur une seule facture société ou client.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="feat-icon" aria-hidden="true"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                  <div>
+                    <strong class="einvoice-point-title" data-i18n="einvoice.point3.title">Éditeur A4 Sur Mesure &amp; Export PDF Haute Précision</strong>
+                    <span data-i18n="einvoice.point3">Logo, cachet, signature et coordonnées de votre agence pré-remplis, synchronisés à 100% avec votre flotte et vos encaissements.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="feat-icon" aria-hidden="true"><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
+                  <div>
+                    <strong class="einvoice-point-title" data-i18n="einvoice.point4.title">Prêt pour la Facturation Électronique 2027 (TTN)</strong>
+                    <span data-i18n="einvoice.point4">Format conforme Tunisie TradeNet, archivage numérique sécurisé et mises à jour réglementaires automatiques sans surcoût.</span>
+                  </div>
+                </li>
               </ul>
-              <a class="btn btn-primary reveal" href="#contact-demo" data-i18n="einvoice.cta">Préparer Mon Agence</a>
+              <div class="einvoice-actions reveal">
+                <a class="btn btn-primary" href="#contact-demo" data-i18n="einvoice.cta">Tester Facture Pro en Démo</a>
+                <a class="btn btn-outline" href="#demos" data-i18n="einvoice.cta.video">Voir la Vidéo Facture Pro</a>
+              </div>
             </div>
 
             <div class="einvoice-visual reveal">
               <span class="einvoice-badge-year" aria-hidden="true">2027</span>
-              <div class="invoice-mock">
-                <img class="invoice-mock-image" src="assets/images/ttn_logo-removebg-preview.png" alt="Tunisie TradeNet" loading="lazy" />
+              <div class="invoice-showcase" aria-label="Aperçu interactif Facture Pro Automedon" data-i18n-aria="einvoice.mock.aria">
+                <!-- Interactive Facture Pro Toolbar -->
+                <div class="invoice-toolbar">
+                  <span class="invoice-toolbar-title">
+                    <span class="invoice-dot" aria-hidden="true"></span>
+                    <span data-i18n="einvoice.mock.editor">Facture Pro · Aperçu Live</span>
+                  </span>
+                  <div class="invoice-controls">
+                    <div class="invoice-mode-switch" role="group" aria-label="Mode de calcul" data-i18n-aria="einvoice.mock.mode">
+                      <button type="button" class="inv-mode-btn is-active" data-inv-mode="ttc" aria-pressed="true">TTC</button>
+                      <button type="button" class="inv-mode-btn" data-inv-mode="ht" aria-pressed="false">HT</button>
+                    </div>
+                    <button type="button" class="inv-stamp-btn" id="invStampToggle" aria-pressed="false">
+                      <span class="inv-check" aria-hidden="true">✓</span>
+                      <span data-i18n="einvoice.mock.stamp_btn">+ Timbre 2 DT/j</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Crisp A4 Tunisian Rental Invoice Specimen -->
+                <div class="invoice-sheet">
+                  <div class="invoice-sheet-head">
+                    <div>
+                      <p class="invoice-agency">Automedon Rent a Car</p>
+                      <p class="invoice-mf"><bdi>MF : 1287564/A/M/000</bdi></p>
+                    </div>
+                    <div class="invoice-meta">
+                      <span class="invoice-doc-type" data-i18n="einvoice.mock.facture">FACTURE</span>
+                      <span class="invoice-doc-num"><bdi>N° FAC-2026-0720</bdi></span>
+                    </div>
+                  </div>
+
+                  <div class="invoice-line-card">
+                    <div class="invoice-line-main">
+                      <p class="invoice-car">Volkswagen Golf 8 · <bdi>258 TN 2888</bdi></p>
+                      <p class="invoice-period">
+                        <span data-i18n="einvoice.mock.contract">Contrat #RES-0348 · 13 jours</span>
+                        <span class="invoice-rate-pill" id="invRatePill" dir="ltr">100,000 DT/j TTC</span>
+                      </p>
+                    </div>
+                    <p class="invoice-line-total" id="invLineHt" dir="ltr">1 091,597 DT</p>
+                  </div>
+
+                  <dl class="invoice-totals">
+                    <div class="invoice-row">
+                      <dt data-i18n="einvoice.mock.ht">Total H.T</dt>
+                      <dd id="invSubtotalHt" dir="ltr">1 091,597 DT</dd>
+                    </div>
+                    <div class="invoice-row">
+                      <dt data-i18n="einvoice.mock.tva">TVA (19%)</dt>
+                      <dd id="invTva" dir="ltr">207,403 DT</dd>
+                    </div>
+                    <div class="invoice-row invoice-row-dynamic" id="invDailyStampRow" hidden>
+                      <dt data-i18n="einvoice.mock.daily_stamp">Timbre location (2 DT × 13j)</dt>
+                      <dd id="invDailyStamp" dir="ltr">26,000 DT</dd>
+                    </div>
+                    <div class="invoice-row">
+                      <dt data-i18n="einvoice.mock.fiscal_stamp">Timbre fiscal</dt>
+                      <dd dir="ltr">1,000 DT</dd>
+                    </div>
+                    <div class="invoice-row invoice-row-grand">
+                      <dt data-i18n="einvoice.mock.ttc">Total T.T.C</dt>
+                      <dd id="invGrandTotal" dir="ltr">1 300,000 DT</dd>
+                    </div>
+                  </dl>
+
+                  <div class="invoice-sheet-foot">
+                    <div class="invoice-pdf-pill">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      <span data-i18n="einvoice.mock.pdf">PDF A4 · Cachet &amp; Signature</span>
+                    </div>
+                    <div class="invoice-ttn-seal">
+                      <img src="assets/images/ttn-badge-240.png" alt="Tunisie TradeNet" width="157" height="120" loading="lazy" decoding="async" />
+                      <span data-i18n="einvoice.mock.ttn">Prêt TTN 2027</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -288,36 +484,36 @@
           <p class="partners-title" data-i18n="partners.title">Nos partenaires et les agences de location utilisant notre plateforme</p>
           <div class="partners-marquee">
             <div class="partners-track">
-              <img src="assets/Partners/481003104_634942296152036_5031416239474252774_n.jpg" alt="Partner">
-              <img src="assets/Partners/Capture d’écran 2026-05-09 100857.png" alt="Partner">
-              <img src="assets/Partners/Geurfel.jpg" alt="Partner">
-              <img src="assets/Partners/IMG_20260207_115010.jpg" alt="Partner">
-              <img src="assets/Partners/IMG_20260209_140741.png" alt="Partner">
-              <img src="assets/Partners/Picsart_26-02-13_09-15-23-370.jpg" alt="Partner">
-              <img src="assets/Partners/Screenshot_20260205_213022_com_facebook_pages_app_MsysThreadViewActivity.jpg" alt="Partner">
-              <img src="assets/Partners/WhatsApp Image 2026-05-19 at 4.22.03 PM.jpeg" alt="Partner">
-              <img src="assets/Partners/auto travel logo.jpeg" alt="Partner">
-              <img src="assets/Partners/houimlirentcar.jpeg" alt="Partner">
-              <img src="assets/Partners/images (1).jpeg" alt="Partner">
-              <img src="assets/Partners/images.jpeg" alt="Partner">
-              <img src="assets/Partners/images.png" alt="Partner">
-              <img src="assets/Partners/Ben salem rent car logo.png" alt="Ben Salem Rent Car">
+              <img src="assets/images/partners-opt/partner-01.jpg" alt="Agence partenaire Automedon" width="129" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-02.png" alt="Agence partenaire Automedon" width="185" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-03.jpg" alt="Geurfel Rent a Car" width="131" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-04.jpg" alt="Agence partenaire Automedon" width="132" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-05.png" alt="Agence partenaire Automedon" width="128" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-06.jpg" alt="Agence partenaire Automedon" width="128" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-07.jpg" alt="Agence partenaire Automedon" width="138" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-08.jpg" alt="Agence partenaire Automedon" width="187" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-09.jpg" alt="Auto Travel" width="143" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-10.jpg" alt="Houimli Rent Car" width="128" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-11.jpg" alt="Agence partenaire Automedon" width="148" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-12.jpg" alt="Agence partenaire Automedon" width="128" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-13.png" alt="Agence partenaire Automedon" width="128" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-14.png" alt="Ben Salem Rent Car" width="285" height="128" loading="lazy" decoding="async" />
             </div>
             <div class="partners-track" aria-hidden="true">
-              <img src="assets/Partners/481003104_634942296152036_5031416239474252774_n.jpg" alt="Partner">
-              <img src="assets/Partners/Capture d’écran 2026-05-09 100857.png" alt="Partner">
-              <img src="assets/Partners/Geurfel.jpg" alt="Partner">
-              <img src="assets/Partners/IMG_20260207_115010.jpg" alt="Partner">
-              <img src="assets/Partners/IMG_20260209_140741.png" alt="Partner">
-              <img src="assets/Partners/Picsart_26-02-13_09-15-23-370.jpg" alt="Partner">
-              <img src="assets/Partners/Screenshot_20260205_213022_com_facebook_pages_app_MsysThreadViewActivity.jpg" alt="Partner">
-              <img src="assets/Partners/WhatsApp Image 2026-05-19 at 4.22.03 PM.jpeg" alt="Partner">
-              <img src="assets/Partners/auto travel logo.jpeg" alt="Partner">
-              <img src="assets/Partners/houimlirentcar.jpeg" alt="Partner">
-              <img src="assets/Partners/images (1).jpeg" alt="Partner">
-              <img src="assets/Partners/images.jpeg" alt="Partner">
-              <img src="assets/Partners/images.png" alt="Partner">
-              <img src="assets/Partners/Ben salem rent car logo.png" alt="Ben Salem Rent Car">
+              <img src="assets/images/partners-opt/partner-01.jpg" alt="" width="129" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-02.png" alt="" width="185" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-03.jpg" alt="" width="131" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-04.jpg" alt="" width="132" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-05.png" alt="" width="128" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-06.jpg" alt="" width="128" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-07.jpg" alt="" width="138" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-08.jpg" alt="" width="187" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-09.jpg" alt="" width="143" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-10.jpg" alt="" width="128" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-11.jpg" alt="" width="148" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-12.jpg" alt="" width="128" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-13.png" alt="" width="128" height="128" loading="lazy" decoding="async" />
+              <img src="assets/images/partners-opt/partner-14.png" alt="" width="285" height="128" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
@@ -330,13 +526,13 @@
           <div class="section-header">
             <div class="section-label reveal" data-i18n="demos.label">En Action</div>
             <h2 class="section-title reveal" data-i18n="demos.title">Voyez Automedon en Mouvement</h2>
-            <p class="section-desc reveal" data-i18n="demos.subtitle">Découvrez en vidéo comment Automedon simplifie vos contrats et facturations.</p>
+            <p class="section-desc reveal" data-i18n="demos.subtitle">Découvrez en vidéo comment Automedon simplifie vos contrats et propulse la facturation N°1 en Tunisie.</p>
           </div>
 
           <div class="demo-grid">
             <article class="demo-card reveal">
               <span class="demo-tag">
-                <span class="demo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l3.5 3.5V19a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 015.5 19V5A1.5 1.5 0 017 3.5z"/><path d="M14 3.5V7h3.5"/><line x1="8.5" y1="11" x2="15.5" y2="11"/><line x1="8.5" y1="14" x2="15.5" y2="14"/></svg></span>
+                <span class="demo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l3.5 3.5V19a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 015.5 19V5A1.5 1.5 0 017 3.5z"/><path d="M14 3.5V7h3.5"/><line x1="8.5" y1="11" x2="15.5" y2="11"/><line x1="8.5" y1="14" x2="15.5" y2="14"/></svg></span>
                 <span data-i18n="demos.contract.tag">Contrats Numériques</span>
               </span>
               <div class="demo-video-wrap">
@@ -350,8 +546,8 @@
 
             <article class="demo-card featured reveal">
               <span class="demo-tag">
-                <span class="demo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v16l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3V3.5z"/><line x1="8.5" y1="7.5" x2="15.5" y2="7.5"/><line x1="8.5" y1="11" x2="15.5" y2="11"/><line x1="8.5" y1="14.5" x2="13" y2="14.5"/></svg></span>
-                <span data-i18n="demos.invoice.tag">Facturation Pro</span>
+                <span class="demo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v16l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3V3.5z"/><line x1="8.5" y1="7.5" x2="15.5" y2="7.5"/><line x1="8.5" y1="11" x2="15.5" y2="11"/><line x1="8.5" y1="14.5" x2="13" y2="14.5"/></svg></span>
+                <span data-i18n="demos.invoice.tag">Facturation N°1 Tunisie</span>
               </span>
               <div class="demo-video-wrap">
                 <video class="demo-video" controls preload="metadata" playsinline>
@@ -359,7 +555,7 @@
                 </video>
               </div>
               <h3 class="demo-title" data-i18n="demos.invoice.title">Facture Pro</h3>
-              <p class="demo-desc" data-i18n="demos.invoice.desc">Système de facturation avancé et personnalisable, intégré à votre flotte.</p>
+              <p class="demo-desc" data-i18n="demos.invoice.desc">Le moteur de facturation le plus complet en Tunisie pour la location de voitures : TTC ⇄ HT, TVA 19%, timbre 2 DT/j et PDF A4 instantané.</p>
             </article>
           </div>
         </div>
@@ -372,50 +568,50 @@
           <div class="section-header">
             <div class="section-label reveal" data-i18n="nav.features">Fonctionnalités</div>
             <h2 class="section-title reveal" data-i18n="features.title">Une Plateforme. Tout Inclus.</h2>
-            <p class="section-desc reveal" data-i18n="features.subtitle">Automedon centralise, automatise et optimise toute votre activité en une seule plateforme.</p>
+            <p class="section-desc reveal" data-i18n="features.subtitle">Automedon centralise, automatise et sécurise toute votre activité en une seule plateforme.</p>
           </div>
           <div class="features-grid">
             <article class="card feature-card reveal">
-              <div class="feature-icon">
+              <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V11.5a1 1 0 01.4-.8l2.1-1.6a2 2 0 011.2-.4h8.6a2 2 0 011.4.6l2.1 2.1a1 1 0 01.3.7V16"/><path d="M4 16h16"/><circle cx="8" cy="17.5" r="1.5"/><circle cx="16" cy="17.5" r="1.5"/></svg>
               </div>
               <h3 data-i18n="features.fleet.title">Gestion de Flotte</h3>
               <p data-i18n="features.fleet.desc">Suivez chaque véhicule : disponibilité, état, utilisation et statut opérationnel en temps réel.</p>
             </article>
             <article class="card feature-card reveal">
-              <div class="feature-icon">
+              <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><path d="M8 14l1.5 1.5L13 12"/></svg>
               </div>
               <h3 data-i18n="features.bookings.title">Réservations Simplifiées</h3>
               <p data-i18n="features.bookings.desc">Gérez vos réservations en quelques clics, sans confusion ni double saisie.</p>
             </article>
             <article class="card feature-card reveal">
-              <div class="feature-icon">
+              <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l3.5 3.5V19a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 015.5 19V5A1.5 1.5 0 017 3.5z"/><path d="M14 3.5V7h3.5"/><line x1="8.5" y1="11" x2="15.5" y2="11"/><line x1="8.5" y1="14" x2="15.5" y2="14"/><path d="M8.5 17.5l2-1 2 1"/></svg>
               </div>
               <h3 data-i18n="features.contracts.title">Contrats Intelligents</h3>
               <p data-i18n="features.contracts.desc">Générez et gérez vos contrats automatiquement avec un flux digital professionnel.</p>
             </article>
             <article class="card feature-card reveal">
-              <div class="feature-icon">
+              <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v16l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3V3.5z"/><line x1="8.5" y1="7.5" x2="15.5" y2="7.5"/><line x1="8.5" y1="11" x2="15.5" y2="11"/><line x1="8.5" y1="14.5" x2="13" y2="14.5"/></svg>
               </div>
-              <h3 data-i18n="features.billing.title">Facturation Avancée</h3>
-              <p data-i18n="features.billing.desc">Créez des factures professionnelles, personnalisées et envoyées automatiquement.</p>
+              <h3 data-i18n="features.billing.title">Facture Pro Tunisie</h3>
+              <p data-i18n="features.billing.desc">La référence de la facturation location en Tunisie : TTC ⇄ HT, timbre 2 DT/j, multi-contrats B2B et conformité TTN 2027.</p>
             </article>
             <article class="card feature-card reveal">
-              <div class="feature-icon">
+              <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="6" y="13" width="3" height="7" rx="0.5"/><rect x="11" y="8.5" width="3" height="11.5" rx="0.5"/><rect x="16" y="4.5" width="3" height="15.5" rx="0.5"/></svg>
               </div>
               <h3 data-i18n="features.analytics.title">Analytics &amp; Performance</h3>
               <p data-i18n="features.analytics.desc">Visualisez revenus, performances et opportunités de croissance depuis un dashboard unique.</p>
             </article>
             <article class="card feature-card reveal">
-              <div class="feature-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><line x1="10" y1="19" x2="14" y2="19"/><rect x="8.5" y="6.5" width="3" height="3" rx="0.5"/><rect x="12.5" y="6.5" width="3" height="3" rx="0.5"/><rect x="8.5" y="10.5" width="3" height="3" rx="0.5"/><rect x="12.5" y="10.5" width="3" height="3" rx="0.5"/></svg>
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 6v6c0 5.5 3.4 10.3 8 12 4.6-1.7 8-6.5 8-12V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
               </div>
-              <h3 data-i18n="features.dashboard.title">Dashboard Centralisé</h3>
-              <p data-i18n="features.dashboard.desc">Accédez à toute votre agence depuis votre téléphone ou votre ordinateur, partout.</p>
+              <h3 data-i18n="features.dashboard.title">Automedon Shield &amp; Accès Partout</h3>
+              <p data-i18n="features.dashboard.desc">Pilotez votre agence sur mobile ou bureau, protégée par le chiffrement et l’isolation de données Automedon Shield.</p>
             </article>
           </div>
         </div>
@@ -480,8 +676,8 @@
 
       <!-- ====== WHY ====== -->
       <section class="section why-section" id="why">
-        <video class="why-bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
-          <source src="assets/images/videos/Futuristic_Car_Ad_Video_Generation (1).mp4" type="video/mp4" />
+        <video class="why-bg-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+          <source data-src="assets/images/videos/Futuristic_Car_Ad_Video_Generation (1).mp4" type="video/mp4" />
         </video>
         <div class="container">
           <div class="section-header">
@@ -529,13 +725,13 @@
             <div class="card contact-card reveal">
               <!-- ── Tab Switcher ── -->
               <div class="form-switcher">
-                <div class="form-switcher-track" role="tablist" aria-label="Formulaires de contact">
-                  <button class="form-tab-btn active" type="button" role="tab" aria-selected="true" data-form-target="simpleForm" id="tabSimple">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <div class="form-switcher-track" role="tablist" data-i18n-aria="contact.tabs" aria-label="Formulaires de contact">
+                  <button class="form-tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="simpleForm" tabindex="0" data-form-target="simpleForm" id="tabSimple">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                     <span data-i18n="contact.tab.simple">Contact</span>
                   </button>
-                  <button class="form-tab-btn" type="button" role="tab" aria-selected="false" data-form-target="proForm" id="tabPro">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  <button class="form-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="proForm" tabindex="-1" data-form-target="proForm" id="tabPro">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                     <span data-i18n="contact.tab.demo">Demander une Démo</span>
                     <span class="pro-pill">Pro</span>
                   </button>
@@ -543,7 +739,7 @@
               </div>
 
               <!-- ── Simple Contact Form ── -->
-              <div class="form-panel active" id="simpleForm" role="tabpanel">
+              <div class="form-panel active" id="simpleForm" role="tabpanel" aria-labelledby="tabSimple">
                 <form class="contact-form" action="https://formspree.io/f/xzdnwlpp" method="POST">
                   <div class="form-fields">
                     <h3 data-i18n="contact.title">Envoyez-nous un Message</h3>
@@ -575,7 +771,7 @@
               </div>
 
               <!-- ── Pro Demo Request Form ── -->
-              <div class="form-panel" id="proForm" role="tabpanel">
+              <div class="form-panel" id="proForm" role="tabpanel" aria-labelledby="tabPro" hidden>
                 <div class="pro-form-header">
                   <h3 data-i18n="demo.title">Demande de Démo</h3>
                   <span class="pro-badge-inline" data-i18n="demo.badge">★ Agences</span>
@@ -647,7 +843,7 @@
     <!-- ====== FOOTER ====== -->
     <footer class="site-footer">
       <div class="container">
-        <img src="assets/images/about/Automedon_B_W_logo-removebg-preview.png" alt="Automedon logo" class="footer-logo" loading="lazy" />
+        <img src="assets/images/logo/automedon-footer-360.png" alt="Automedon logo" class="footer-logo" width="180" height="135" loading="lazy" decoding="async" />
         <nav class="footer-nav" data-i18n-aria="footer.nav" aria-label="Pied de page">
           <a href="leadership.html" data-i18n="nav.leadership">Direction</a>
           <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -659,354 +855,8 @@
     <a class="back-top" id="backTop" href="#home" aria-label="Back to top">↑</a>
 
     <!-- ====== SCRIPTS ====== -->
-    <script src="assets/js/swiper-bundle.min.js"></script>
-    <script src="assets/js/translations.js"></script>
-    <script>
-      // Set document direction as early as possible based on saved language,
-      // so Swiper (and other layout-sensitive code) initializes with the
-      // correct direction on first paint.
-      (function () {
-        try {
-          const savedLang = localStorage.getItem('language');
-          if (savedLang === 'ar') {
-            document.documentElement.dir = 'rtl';
-            document.documentElement.lang = 'ar';
-          }
-        } catch (_) {}
-      })();
-
-      // Navbar scroll effect
-      const navbar = document.getElementById('navbar');
-      const backTop = document.getElementById('backTop');
-      const menuBtn = document.getElementById('menuBtn');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-      window.addEventListener('scroll', () => {
-        const y = window.scrollY;
-        navbar.classList.toggle('scrolled', y > 10);
-        backTop.classList.toggle('visible', y > 400);
-      });
-
-      // Mobile menu
-      menuBtn.addEventListener('click', () => {
-        const open = navbar.classList.toggle('menu-open');
-        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      document.querySelectorAll('#navLinks a').forEach(a => {
-        a.addEventListener('click', () => {
-          navbar.classList.remove('menu-open');
-          menuBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
-
-      function openContactDemo() {
-        const tabPro = document.getElementById('tabPro');
-        const contact = document.getElementById('contact');
-        if (tabPro) tabPro.click();
-        if (contact) contact.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-      }
-
-      // Smooth scroll + demo hash
-      document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', e => {
-          const hash = a.getAttribute('href');
-          if (!hash || hash === '#') return;
-          e.preventDefault();
-          if (hash === '#contact-demo') {
-            openContactDemo();
-            history.replaceState(null, '', '#contact-demo');
-            return;
-          }
-          const target = document.querySelector(hash);
-          if (target) {
-            target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-            history.replaceState(null, '', hash);
-            if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-            target.focus({ preventScroll: true });
-          }
-        });
-      });
-
-      if (location.hash === '#contact-demo') {
-        window.addEventListener('load', () => setTimeout(openContactDemo, 50));
-      }
-
-      // Scroll reveal
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-      // Scroll-driven scatter: MacBook left, iPhone right, iMac up
-      const deviceStage = document.getElementById('deviceStage');
-      const deviceScene = deviceStage.querySelector('.device-scene');
-      let deviceScrollFrame = 0;
-      let previousDeviceProgress = -1;
-
-      function updateDeviceScroll() {
-        deviceScrollFrame = 0;
-        if (reduceMotion.matches) return;
-
-        const rect = deviceStage.getBoundingClientRect();
-        if (rect.top >= window.innerHeight || rect.bottom <= 0) return;
-
-        const stickyTop = parseFloat(getComputedStyle(deviceScene).top);
-        const travel = Math.max(1, rect.height - deviceScene.offsetHeight);
-        const progress = Math.min(1, Math.max(0, (stickyTop - rect.top) / travel));
-        if (progress === previousDeviceProgress) return;
-
-        previousDeviceProgress = progress;
-        const easedProgress = progress * progress * (3 - 2 * progress);
-        deviceScene.style.setProperty('--device-motion', easedProgress);
-      }
-
-      function requestDeviceScrollUpdate() {
-        if (deviceScrollFrame || reduceMotion.matches) return;
-        deviceScrollFrame = requestAnimationFrame(updateDeviceScroll);
-      }
-
-      window.addEventListener('scroll', requestDeviceScrollUpdate, { passive: true });
-      window.addEventListener('resize', requestDeviceScrollUpdate);
-      reduceMotion.addEventListener('change', requestDeviceScrollUpdate);
-      requestDeviceScrollUpdate();
-
-      // Hero carousel (coverflow / center-slide style)
-      let heroSwiper = null;
-      const showcaseTabs = Array.from(document.querySelectorAll('.showcase-tab'));
-      const showcaseCaption = document.getElementById('showcaseCaption');
-      const showcaseTablist = document.querySelector('.showcase-tabs');
-
-      function t(key) {
-        const dict = (typeof translations !== 'undefined' && (translations[currentLanguage] || translations.fr)) || {};
-        return dict[key] || '';
-      }
-
-      function syncShowcaseTabs(realIndex) {
-        showcaseTabs.forEach((tab, i) => {
-          const selected = i === realIndex;
-          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-          tab.tabIndex = selected ? 0 : -1;
-        });
-        const active = showcaseTabs[realIndex];
-        if (active && showcaseCaption) {
-          const key = active.getAttribute('data-caption-key');
-          showcaseCaption.setAttribute('data-i18n', key);
-          showcaseCaption.textContent = t(key) || showcaseCaption.textContent;
-        }
-        if (showcaseTablist && active && showcaseTablist.scrollWidth > showcaseTablist.clientWidth) {
-          const offset = active.offsetLeft - (showcaseTablist.clientWidth / 2) + (active.offsetWidth / 2);
-          showcaseTablist.scrollTo({ left: Math.max(0, offset), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-        }
-      }
-
-      const showcaseSrcs = Array.from(
-        document.querySelectorAll('.hero-carousel .swiper-wrapper > .swiper-slide img')
-      ).map((img) => img.getAttribute('src'));
-      function showcaseImageSrcs() {
-        return showcaseSrcs.map((src) => new URL(src, document.baseURI).href);
-      }
-
-      function initHeroSwiper() {
-        if (heroSwiper) {
-          try { heroSwiper.destroy(true, true); } catch(_) {}
-          heroSwiper = null;
-        }
-        heroSwiper = new Swiper('.hero-carousel', {
-          slidesPerView: 'auto',
-          centeredSlides: true,
-          spaceBetween: 40,
-          loop: false,
-          rewind: true,
-          initialSlide: 0,
-          speed: reduceMotion.matches ? 0 : 700,
-          grabCursor: true,
-          autoplay: reduceMotion.matches ? false : { delay: 6000, disableOnInteraction: true, pauseOnMouseEnter: true },
-          navigation: { nextEl: '.hero-carousel .swiper-button-next', prevEl: '.hero-carousel .swiper-button-prev' },
-          keyboard: { enabled: true },
-          a11y: { enabled: true },
-          breakpoints: {
-            0: { spaceBetween: 16 },
-            768: { spaceBetween: 30 },
-            1200: { spaceBetween: 40 },
-          },
-          on: {
-            slideChange(sw) {
-              syncShowcaseTabs(sw.realIndex);
-            },
-          },
-        });
-        syncShowcaseTabs(heroSwiper.realIndex || 0);
-      }
-      initHeroSwiper();
-
-      showcaseTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const index = Number(tab.getAttribute('data-slide') || 0);
-          if (heroSwiper) {
-            if (heroSwiper.autoplay) heroSwiper.autoplay.stop();
-            heroSwiper.slideTo(index);
-          }
-        });
-      });
-
-      if (showcaseTablist) {
-        showcaseTablist.addEventListener('keydown', (e) => {
-          const rtl = document.documentElement.dir === 'rtl';
-          let current = showcaseTabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
-          if (current < 0) current = 0;
-          let next = current;
-          if (e.key === 'ArrowRight') next = current + (rtl ? -1 : 1);
-          else if (e.key === 'ArrowLeft') next = current + (rtl ? 1 : -1);
-          else if (e.key === 'Home') next = 0;
-          else if (e.key === 'End') next = showcaseTabs.length - 1;
-          else return;
-          e.preventDefault();
-          next = (next + showcaseTabs.length) % showcaseTabs.length;
-          showcaseTabs[next].focus();
-          if (heroSwiper) heroSwiper.slideTo(next);
-        });
-      }
-
-      // When language direction flips (LTR <-> RTL), rebuild Swiper so it
-      // recomputes widths/positions. Otherwise slides appear blank until refresh.
-      document.addEventListener('directionchange', () => {
-        requestAnimationFrame(() => initHeroSwiper());
-      });
-
-      // ── Lightbox ──
-      const lightbox = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lbImg');
-      const lbCounter = document.getElementById('lbCounter');
-      const lbClose = document.getElementById('lbClose');
-      const lbPrev = document.getElementById('lbPrev');
-      const lbNext = document.getElementById('lbNext');
-      let lbIndex = 0;
-      let lbLastFocus = null;
-
-      function openLightbox(idx) {
-        const srcs = showcaseImageSrcs();
-        if (!srcs.length) return;
-        lbLastFocus = document.activeElement;
-        lbIndex = ((idx % srcs.length) + srcs.length) % srcs.length;
-        lbImg.src = srcs[lbIndex];
-        lbImg.alt = showcaseTabs[lbIndex] ? showcaseTabs[lbIndex].textContent.trim() : '';
-        lbCounter.textContent = `${lbIndex + 1} / ${srcs.length}`;
-        lightbox.classList.add('open');
-        document.body.style.overflow = 'hidden';
-        if (heroSwiper && heroSwiper.autoplay) heroSwiper.autoplay.stop();
-        lbClose.focus();
-      }
-      function closeLightbox() {
-        lightbox.classList.remove('open');
-        document.body.style.overflow = '';
-        if (heroSwiper && heroSwiper.autoplay && !reduceMotion.matches) heroSwiper.autoplay.start();
-        if (lbLastFocus && typeof lbLastFocus.focus === 'function') lbLastFocus.focus();
-      }
-      function navLightbox(delta) {
-        const srcs = showcaseImageSrcs();
-        if (!srcs.length) return;
-        lbIndex = (lbIndex + delta + srcs.length) % srcs.length;
-        lbImg.src = srcs[lbIndex];
-        lbImg.alt = showcaseTabs[lbIndex] ? showcaseTabs[lbIndex].textContent.trim() : '';
-        lbCounter.textContent = `${lbIndex + 1} / ${srcs.length}`;
-      }
-
-      // Click only on the ACTIVE (center) slide to open lightbox
-      document.querySelector('.hero-carousel').addEventListener('click', (e) => {
-        if (e.target.closest('.hero-nav')) return;
-        const slide = e.target.closest('.swiper-slide');
-        if (!slide || !slide.classList.contains('swiper-slide-active')) return;
-        const realIdx = heroSwiper.realIndex ?? 0;
-        openLightbox(realIdx);
-      });
-
-      lbClose.addEventListener('click', closeLightbox);
-      lbPrev.addEventListener('click', () => navLightbox(-1));
-      lbNext.addEventListener('click', () => navLightbox(1));
-      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-      lightbox.addEventListener('keydown', (e) => {
-        if (!lightbox.classList.contains('open') || e.key !== 'Tab') return;
-        const nodes = [lbPrev, lbNext, lbClose];
-        const i = nodes.indexOf(document.activeElement);
-        e.preventDefault();
-        if (e.shiftKey) nodes[i <= 0 ? nodes.length - 1 : i - 1].focus();
-        else nodes[(i + 1) % nodes.length].focus();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (!lightbox.classList.contains('open')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') navLightbox(-1);
-        if (e.key === 'ArrowRight') navLightbox(1);
-      });
-
-      // Demo videos: only one plays at a time; pause hero carousel autoplay while playing
-      const demoVideos = document.querySelectorAll('.demo-video');
-      demoVideos.forEach((vid) => {
-        vid.addEventListener('play', () => {
-          demoVideos.forEach((other) => { if (other !== vid && !other.paused) other.pause(); });
-          if (heroSwiper && heroSwiper.autoplay) heroSwiper.autoplay.stop();
-        });
-        vid.addEventListener('pause', () => {
-          const anyPlaying = Array.from(demoVideos).some((v) => !v.paused);
-          if (!anyPlaying && heroSwiper && heroSwiper.autoplay && !reduceMotion.matches) heroSwiper.autoplay.start();
-        });
-      });
-
-      // ── Contact Form Tab Switcher ──
-      const formTabs = document.querySelectorAll('.form-tab-btn');
-      const formPanels = document.querySelectorAll('.form-panel');
-      formTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          const targetId = tab.getAttribute('data-form-target');
-          formTabs.forEach(t => {
-            t.classList.remove('active');
-            t.setAttribute('aria-selected', 'false');
-          });
-          tab.classList.add('active');
-          tab.setAttribute('aria-selected', 'true');
-          formPanels.forEach(p => p.classList.remove('active'));
-          const targetPanel = document.getElementById(targetId);
-          if (targetPanel) targetPanel.classList.add('active');
-        });
-      });
-
-      // Formspree AJAX — keep native action as fallback if JS is off
-      document.querySelectorAll('.contact-form').forEach((form) => {
-        form.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const btn = form.querySelector('[type="submit"]');
-          const err = form.querySelector('.form-error');
-          const fields = form.querySelector('.form-fields');
-          const success = form.querySelector('.form-success');
-          if (err) err.classList.remove('show');
-          if (btn) {
-            btn.disabled = true;
-            btn.classList.add('is-loading');
-          }
-          try {
-            const res = await fetch(form.action, {
-              method: 'POST',
-              body: new FormData(form),
-              headers: { Accept: 'application/json' },
-            });
-            if (!res.ok) throw new Error('submit failed');
-            if (fields) fields.classList.add('is-hidden');
-            if (success) success.classList.add('show');
-          } catch (_) {
-            if (err) err.classList.add('show');
-          } finally {
-            if (btn) {
-              btn.disabled = false;
-              btn.classList.remove('is-loading');
-            }
-          }
-        });
-      });
-    </script>
+    <script defer src="assets/js/swiper-bundle.min.js"></script>
+    <script defer src="assets/js/translations.js"></script>
+    <script defer src="assets/js/app.js"></script>
   </body>
 </html>

@@ -4,13 +4,15 @@
 const translations = {
   fr: {
     // Navigation
+    "nav.main": "Navigation principale",
     "nav.home": "Accueil",
+    "nav.ai": "IA & Shield",
     "nav.features": "Fonctionnalités",
     "nav.pricing": "Tarifs",
     "nav.contact": "Contact",
     "nav.bookdemo": "Réserver une Démo",
     "nav.demos": "Démos",
-    "nav.einvoice": "2027",
+    "nav.einvoice": "Facturation",
     "nav.leadership": "Direction",
     "skip.link": "Aller au contenu",
     "leadership.doc.title": "Automedon Leadership",
@@ -22,8 +24,10 @@ const translations = {
     "leader.houssem.role": "CFO & Cofondateur",
 
     // Hero Section
-    "hero.title": "Automedon : Le Système d'Exploitation Complet pour les Flottes de Location de Véhicules.",
-    "hero.subtitle": "Arrêtez de gérer votre entreprise avec des feuilles de calcul. Automatisez les réservations, suivez l'état des véhicules et développez votre flotte avec la plateforme de gestion tout-en-un d'Automedon.",
+    "hero.title": "Gérez Votre Agence. Multipliez Vos Revenus.",
+    "hero.title.main": "Gérez Votre Agence.",
+    "hero.title.accent": "Multipliez Vos Revenus.",
+    "hero.subtitle": "Arrêtez de gérer votre entreprise avec des feuilles de calcul. Automatisez les réservations, suivez l'état des véhicules et développez votre flotte avec Automedon.",
     "hero.cta.trial": "Essai Gratuit",
     "hero.cta.demo": "Réserver une Démo",
     "hero.proof": "Des dizaines d'agences en Tunisie utilisent déjà Automedon",
@@ -61,22 +65,39 @@ const translations = {
     // Demos / Video Showcase
     "demos.label": "En Action",
     "demos.title": "Voyez Automedon en Mouvement",
-    "demos.subtitle": "Découvrez en vidéo comment Automedon simplifie vos contrats et facturations.",
+    "demos.subtitle": "Découvrez en vidéo comment Automedon simplifie vos contrats et propulse la facturation N°1 en Tunisie.",
     "demos.contract.tag": "Contrats Numériques",
     "demos.contract.title": "E-Contrat Automedon",
     "demos.contract.desc": "Photo du contrat → réservation auto via IA. Plus jamais de saisie manuelle.",
-    "demos.invoice.tag": "Facturation Pro",
+    "demos.invoice.tag": "Facturation N°1 Tunisie",
     "demos.invoice.title": "Facture Pro",
-    "demos.invoice.desc": "Système de facturation avancé et personnalisable, intégré à votre flotte.",
+    "demos.invoice.desc": "Le moteur de facturation le plus complet en Tunisie pour la location de voitures : TTC ⇄ HT, TVA 19%, timbre 2 DT/j et PDF A4 instantané.",
 
-    // AETHON
+    // AETHON & Automedon Shield
+    "aethon.label": "Intelligence & Sécurité",
     "aethon.title": "AETHON, l’IA au cœur d’Automedon",
-    "aethon.description": "Posez vos questions en langage naturel. AETHON s’appuie sur les données de votre agence dans tous les modules d’Automedon, des réservations et de la flotte à la maintenance et aux finances.",
-    "aethon.examples": "Exemples de questions",
+    "aethon.description": "Posez vos questions en langage naturel. AETHON s’appuie en temps réel sur les données de votre agence dans tous les modules d’Automedon — des réservations et de la flotte à la maintenance et aux finances.",
+    "aethon.examples": "Testez une question métier",
     "aethon.question.availability": "Quels véhicules sont disponibles demain ?",
+    "aethon.answer.availability": "5 véhicules prêts demain dès 08:00 — dont 2 Volkswagen Golf 8 et 1 Peugeot 308 révisées, aucun conflit de planning.",
     "aethon.question.maintenance": "Quels entretiens sont prévus cette semaine ?",
+    "aethon.answer.maintenance": "2 opérations planifiées : vidange Hyundai i20 (248 TN 2808) jeudi et contrôle pneumatiques Seat Leon vendredi.",
     "aethon.question.invoices": "Quelles factures restent à régler ?",
+    "aethon.answer.invoices": "3 factures société en attente pour un solde total de 1 340,000 DT — relance PDF prête en un clic.",
     "aethon.cta": "Voir AETHON en démo",
+
+    "shield.chip": "Protégé par Automedon Shield",
+    "shield.badge": "Automedon Shield™ · Sécurité Avancée",
+    "shield.title": "Une couche de sécurité multicouche conçue pour protéger toutes les données de votre agence",
+    "shield.description": "Vos contrats, pièces d’identité clients, tarifs et revenus sont votre actif le plus précieux. Automedon Shield verrouille chaque opération et encadre AETHON pour garantir une confidentialité absolue.",
+    "shield.p1.title": "Chiffrement de Bout en Bout",
+    "shield.p1.desc": "Protection cryptographique avancée en transit et au repos pour vos contrats, factures, CIN et permis clients.",
+    "shield.p2.title": "Isolation Stricte par Agence",
+    "shield.p2.desc": "Cloisonnement hermétique de votre base de données : votre flotte, vos clients et votre chiffre d’affaires restent 100% isolés.",
+    "shield.p3.title": "IA Privée · Zéro Fuite",
+    "shield.p3.desc": "AETHON analyse uniquement vos données autorisées, sans aucun partage tiers ni entraînement de modèles externes.",
+    "shield.p4.title": "Accès par Rôle & Traçabilité",
+    "shield.p4.desc": "Permissions granulaires (gérant, agent comptoir, comptable) et journalisation complète des opérations sensibles.",
 
     // Flight tracking
     "flight.title": "Suivez les vols de vos clients",
@@ -88,31 +109,51 @@ const translations = {
     "flight.scheduled": "Arrivée prévue",
     "flight.estimated": "Arrivée estimée",
 
-    // E-Invoicing 2027
-    "einvoice.label": "Conformité Fiscale",
-    "einvoice.title": "Soyez Prêts pour la Facturation Électronique 2027",
-    "einvoice.subtitle": "La Tunisie passe à la facturation électronique obligatoire. Automedon vous accompagne dès aujourd'hui pour rester conforme, sans stress ni surprise de dernière minute.",
-    "einvoice.point1": "Factures générées automatiquement au format conforme",
-    "einvoice.point2": "Archivage numérique sécurisé, accessible à tout moment",
-    "einvoice.point3": "Mises à jour automatiques dès l'évolution de la réglementation",
-    "einvoice.point4": "Zéro paperasse, zéro risque de non-conformité",
-    "einvoice.cta": "Préparer Mon Agence",
+    // Facture Pro & E-Invoicing 2027
+    "einvoice.label": "Facture Pro · Référence N°1 en Tunisie",
+    "einvoice.title": "Le Système de Facturation N°1 en Tunisie pour les Agences de Location",
+    "einvoice.subtitle": "Pensé au millime près pour les loueurs de voitures en Tunisie — et déjà prêt pour la facturation électronique obligatoire 2027 (TTN / El Fatoora). Passez d’un contrat ou d’un compte société à une facture irréprochable en quelques secondes.",
+    "einvoice.point1.title": "Fiscalité Location Tunisienne 100% Native",
+    "einvoice.point1": "Calcul automatique au millime près : TVA 19%, Timbre Fiscal (1,000 DT), Frais de timbre location (2 DT/jour) et Matricule Fiscal.",
+    "einvoice.point2.title": "Calcul Inverse TTC ⇄ HT & Multi-Contrats B2B",
+    "einvoice.point2": "Saisissez votre tarif convenu en TTC ou en HT et regroupez une ou plusieurs réservations sur une seule facture société ou client.",
+    "einvoice.point3.title": "Éditeur A4 Sur Mesure & Export PDF Haute Précision",
+    "einvoice.point3": "Logo, cachet, signature et coordonnées de votre agence pré-remplis, synchronisés à 100% avec votre flotte et vos encaissements.",
+    "einvoice.point4.title": "Prêt pour la Facturation Électronique 2027 (TTN)",
+    "einvoice.point4": "Format conforme Tunisie TradeNet, archivage numérique sécurisé et mises à jour réglementaires automatiques sans surcoût.",
+    "einvoice.cta": "Tester Facture Pro en Démo",
+    "einvoice.cta.video": "Voir la Vidéo Facture Pro",
+    "einvoice.mock.aria": "Aperçu interactif Facture Pro Automedon",
+    "einvoice.mock.editor": "Facture Pro · Aperçu Live",
+    "einvoice.mock.mode": "Mode de calcul",
+    "einvoice.mock.stamp_btn": "+ Timbre 2 DT/j",
+    "einvoice.mock.facture": "FACTURE",
+    "einvoice.mock.contract": "Contrat #RES-0348 · 13 jours",
+    "einvoice.mock.rate_ttc": "100,000 DT/j TTC",
+    "einvoice.mock.rate_ht": "85,000 DT/j H.T",
+    "einvoice.mock.ht": "Total H.T",
+    "einvoice.mock.tva": "TVA (19%)",
+    "einvoice.mock.daily_stamp": "Timbre location (2 DT × 13j)",
+    "einvoice.mock.fiscal_stamp": "Timbre fiscal",
+    "einvoice.mock.ttc": "Total T.T.C",
+    "einvoice.mock.pdf": "PDF A4 · Cachet & Signature",
+    "einvoice.mock.ttn": "Prêt TTN 2027",
 
     // Features Section (on-page)
     "features.title": "Une Plateforme. Tout Inclus.",
-    "features.subtitle": "Automedon centralise, automatise et optimise toute votre activité en une seule plateforme.",
+    "features.subtitle": "Automedon centralise, automatise et sécurise toute votre activité en une seule plateforme.",
     "features.fleet.title": "Gestion de Flotte",
     "features.fleet.desc": "Suivez chaque véhicule : disponibilité, état, utilisation et statut opérationnel en temps réel.",
     "features.bookings.title": "Réservations Simplifiées",
     "features.bookings.desc": "Gérez vos réservations en quelques clics, sans confusion ni double saisie.",
     "features.contracts.title": "Contrats Intelligents",
     "features.contracts.desc": "Générez et gérez vos contrats automatiquement avec un flux digital professionnel.",
-    "features.billing.title": "Facturation Avancée",
-    "features.billing.desc": "Créez des factures professionnelles, personnalisées et envoyées automatiquement.",
+    "features.billing.title": "Facture Pro Tunisie",
+    "features.billing.desc": "La référence de la facturation location en Tunisie : TTC ⇄ HT, timbre 2 DT/j, multi-contrats B2B et conformité TTN 2027.",
     "features.analytics.title": "Analytics & Performance",
     "features.analytics.desc": "Visualisez revenus, performances et opportunités de croissance depuis un dashboard unique.",
-    "features.dashboard.title": "Dashboard Centralisé",
-    "features.dashboard.desc": "Accédez à toute votre agence depuis votre téléphone ou votre ordinateur, partout.",
+    "features.dashboard.title": "Automedon Shield & Accès Partout",
+    "features.dashboard.desc": "Pilotez votre agence sur mobile ou bureau, protégée par le chiffrement et l’isolation de données Automedon Shield.",
 
     "why.label": "Pourquoi Automedon",
     "why.title": "Ce N'est Pas Juste un Outil. C'est un Levier de Croissance.",
@@ -258,6 +299,7 @@ const translations = {
     "contact.message": "Message*",
     "contact.message.placeholder": "Tapez votre message ici",
     "contact.button": "Envoyer",
+    "contact.tabs": "Formulaires de contact",
     "contact.tab.simple": "Contact",
     "contact.tab.demo": "Demander une Démo",
     "contact.intro.title": "Une question ? Besoin d'une démo ?",
@@ -305,13 +347,15 @@ const translations = {
 
   en: {
     // Navigation
+    "nav.main": "Primary navigation",
     "nav.home": "Home",
+    "nav.ai": "AI & Shield",
     "nav.features": "Features",
     "nav.pricing": "Pricing",
     "nav.contact": "Contact",
     "nav.bookdemo": "Book a Demo",
     "nav.demos": "Demos",
-    "nav.einvoice": "2027",
+    "nav.einvoice": "Invoicing",
     "nav.leadership": "Leadership",
     "skip.link": "Skip to content",
     "leadership.doc.title": "Automedon Leadership",
@@ -323,8 +367,10 @@ const translations = {
     "leader.houssem.role": "CFO & Cofounder",
 
     // Hero Section
-    "hero.title": "Automedon: The Complete Operating System for Modern Car Rental Fleets.",
-    "hero.subtitle": "Stop managing your business with spreadsheets. Automate bookings, track vehicle health, and scale your fleet with Automedon's all-in-one management platform.",
+    "hero.title": "Run Your Rental Agency. Multiply Your Revenue.",
+    "hero.title.main": "Run Your Rental Agency.",
+    "hero.title.accent": "Multiply Your Revenue.",
+    "hero.subtitle": "Stop managing your business with spreadsheets. Automate bookings, track vehicle health, and scale your fleet with Automedon.",
     "hero.cta.trial": "Start Your Free Trial",
     "hero.cta.demo": "Book a Demo",
     "hero.proof": "Dozens of rental agencies in Tunisia already run on Automedon",
@@ -362,22 +408,39 @@ const translations = {
     // Demos / Video Showcase
     "demos.label": "In Action",
     "demos.title": "See Automedon in Motion",
-    "demos.subtitle": "Watch how Automedon streamlines your contracts and invoicing in real time.",
+    "demos.subtitle": "Watch how Automedon streamlines your contracts and powers Tunisia's #1 rental invoicing system.",
     "demos.contract.tag": "Digital Contracts",
     "demos.contract.title": "E-Contract Automedon",
     "demos.contract.desc": "Snap a contract photo → AI auto-creates the booking. No more manual entry.",
-    "demos.invoice.tag": "Pro Invoicing",
+    "demos.invoice.tag": "#1 Invoicing in Tunisia",
     "demos.invoice.title": "Facture Pro",
-    "demos.invoice.desc": "Advanced, customizable invoicing fully integrated with your fleet.",
+    "demos.invoice.desc": "Tunisia's most complete billing engine for car rental agencies: TTC ⇄ HT toggle, 19% VAT, 2 DT/day stamp duty, and instant A4 PDF.",
 
-    // AETHON
+    // AETHON & Automedon Shield
+    "aethon.label": "Intelligence & Security",
     "aethon.title": "AETHON, the AI at the heart of Automedon",
-    "aethon.description": "Ask questions in your own words. AETHON connects to every Automedon module and draws on your agency’s data, from bookings and fleet management to maintenance and finances.",
-    "aethon.examples": "Example questions",
+    "aethon.description": "Ask questions in plain language. AETHON connects in real time to every Automedon module and draws on your agency’s live data — from bookings and fleet to maintenance and finances.",
+    "aethon.examples": "Try a real agency question",
     "aethon.question.availability": "Which vehicles are available tomorrow?",
+    "aethon.answer.availability": "5 vehicles ready tomorrow from 08:00 — including 2 serviced Volkswagen Golf 8 and 1 Peugeot 308, zero schedule conflicts.",
     "aethon.question.maintenance": "What maintenance is scheduled this week?",
+    "aethon.answer.maintenance": "2 scheduled services: Hyundai i20 (248 TN 2808) oil change on Thursday and Seat Leon tire inspection on Friday.",
     "aethon.question.invoices": "Which invoices are still unpaid?",
+    "aethon.answer.invoices": "3 corporate invoices pending for a total balance of 1 340,000 DT — one-click PDF reminder ready.",
     "aethon.cta": "See AETHON in a demo",
+
+    "shield.chip": "Protected by Automedon Shield",
+    "shield.badge": "Automedon Shield™ · Advanced Security",
+    "shield.title": "A multi-layered security architecture engineered to protect every piece of your agency's data",
+    "shield.description": "Your contracts, customer IDs, pricing, and revenue are your most valuable asset. Automedon Shield locks down every operation and sandboxes AETHON to guarantee total confidentiality.",
+    "shield.p1.title": "End-to-End Encryption",
+    "shield.p1.desc": "Advanced cryptographic protection in transit and at rest for contracts, invoices, national IDs, and driver licenses.",
+    "shield.p2.title": "Strict Per-Agency Isolation",
+    "shield.p2.desc": "Hermetic database compartmentalization ensures your fleet, clients, and revenue remain 100% isolated to your agency.",
+    "shield.p3.title": "Private AI · Zero Data Leakage",
+    "shield.p3.desc": "AETHON queries only your authorized workspace data — never shared with third parties or used to train external models.",
+    "shield.p4.title": "Role Access & Audit Trail",
+    "shield.p4.desc": "Granular permissions (owner, counter agent, accountant) with timestamped logging of sensitive actions.",
 
     // Flight tracking
     "flight.title": "Track your customers’ flights",
@@ -389,31 +452,51 @@ const translations = {
     "flight.scheduled": "Scheduled arrival",
     "flight.estimated": "Estimated arrival",
 
-    // E-Invoicing 2027
-    "einvoice.label": "Tax Compliance",
-    "einvoice.title": "Get Ready for Mandatory E-Invoicing in 2027",
-    "einvoice.subtitle": "Tunisia is moving to mandatory electronic invoicing. Automedon has you covered today, so you stay compliant with zero last-minute stress.",
-    "einvoice.point1": "Invoices auto-generated in the compliant format",
-    "einvoice.point2": "Secure digital archiving, accessible anytime",
-    "einvoice.point3": "Automatic updates as regulations evolve",
-    "einvoice.point4": "Zero paperwork, zero compliance risk",
-    "einvoice.cta": "Get My Agency Ready",
+    // Facture Pro & E-Invoicing 2027
+    "einvoice.label": "Facture Pro · #1 Reference in Tunisia",
+    "einvoice.title": "The #1 Invoicing System in Tunisia for Car Rental Agencies",
+    "einvoice.subtitle": "Engineered down to the millime for Tunisian car-rental operators — and already built for mandatory 2027 electronic invoicing (TTN / El Fatoora). Turn single bookings or corporate accounts into flawless invoices in seconds.",
+    "einvoice.point1.title": "100% Native Tunisian Rental Tax Engine",
+    "einvoice.point1": "Automatic millime-accurate calculation: 19% VAT, Fiscal Stamp (1,000 DT), Rental Stamp Duty (2 DT/day), and Tax ID (MF).",
+    "einvoice.point2.title": "Instant TTC ⇄ HT Reverse Calc & Multi-Contract B2B",
+    "einvoice.point2": "Enter your agreed rate incl. or excl. tax and bundle multiple reservations onto one clean corporate or individual invoice.",
+    "einvoice.point3.title": "Custom A4 Template Editor & High-Precision PDF",
+    "einvoice.point3": "Your agency logo, stamp, signature, and tax details pre-filled and synced 100% with your fleet and payment records.",
+    "einvoice.point4.title": "Ready for 2027 Mandatory E-Invoicing (TTN)",
+    "einvoice.point4": "Tunisie TradeNet compliant structure, secure digital archiving, and automatic regulatory updates at no extra cost.",
+    "einvoice.cta": "Test Facture Pro in a Demo",
+    "einvoice.cta.video": "Watch Facture Pro Video",
+    "einvoice.mock.aria": "Interactive Automedon Facture Pro preview",
+    "einvoice.mock.editor": "Facture Pro · Live Preview",
+    "einvoice.mock.mode": "Calculation mode",
+    "einvoice.mock.stamp_btn": "+ 2 DT/d Stamp",
+    "einvoice.mock.facture": "INVOICE",
+    "einvoice.mock.contract": "Contract #RES-0348 · 13 days",
+    "einvoice.mock.rate_ttc": "100,000 DT/d TTC",
+    "einvoice.mock.rate_ht": "85,000 DT/d H.T",
+    "einvoice.mock.ht": "Subtotal (Excl. VAT)",
+    "einvoice.mock.tva": "VAT (19%)",
+    "einvoice.mock.daily_stamp": "Rental stamp (2 DT × 13d)",
+    "einvoice.mock.fiscal_stamp": "Fiscal stamp",
+    "einvoice.mock.ttc": "Total (Incl. VAT)",
+    "einvoice.mock.pdf": "A4 PDF · Stamp & Signature",
+    "einvoice.mock.ttn": "TTN 2027 Ready",
 
     // Features Section (on-page)
     "features.title": "One Platform. Everything Included.",
-    "features.subtitle": "Automedon centralizes, automates, and optimizes your entire operation in a single platform.",
+    "features.subtitle": "Automedon centralizes, automates, and protects your entire operation in a single platform.",
     "features.fleet.title": "Fleet Management",
     "features.fleet.desc": "Track every vehicle: availability, condition, usage, and operational status in real time.",
     "features.bookings.title": "Simple Bookings",
     "features.bookings.desc": "Manage reservations in a few clicks, with no confusion and no double entry.",
     "features.contracts.title": "Smart Contracts",
     "features.contracts.desc": "Generate and manage contracts automatically with a professional digital flow.",
-    "features.billing.title": "Advanced Invoicing",
-    "features.billing.desc": "Create professional, customized invoices and send them automatically.",
+    "features.billing.title": "Facture Pro Tunisia",
+    "features.billing.desc": "Tunisia's benchmark for car-rental billing: TTC ⇄ HT, 2 DT/d stamp, multi-contract B2B, and TTN 2027 readiness.",
     "features.analytics.title": "Analytics & Performance",
     "features.analytics.desc": "See revenue, performance, and growth opportunities from a single dashboard.",
-    "features.dashboard.title": "Centralized Dashboard",
-    "features.dashboard.desc": "Access your whole agency from your phone or computer, anywhere.",
+    "features.dashboard.title": "Automedon Shield & Anywhere Access",
+    "features.dashboard.desc": "Run your agency from phone or desktop, safeguarded by Automedon Shield encryption and strict data isolation.",
 
     "why.label": "Why Automedon",
     "why.title": "Not Just a Tool. A Growth Lever.",
@@ -559,6 +642,7 @@ const translations = {
     "contact.message": "Message*",
     "contact.message.placeholder": "Type your message here",
     "contact.button": "Send",
+    "contact.tabs": "Contact forms",
     "contact.tab.simple": "Contact",
     "contact.tab.demo": "Request a Demo",
     "contact.intro.title": "A question? Need a demo?",
@@ -606,13 +690,15 @@ const translations = {
 
   ar: {
     // Navigation
+    "nav.main": "التنقل الرئيسي",
     "nav.home": "الرئيسية",
+    "nav.ai": "الذكاء والحماية",
     "nav.features": "المميزات",
     "nav.pricing": "الأسعار",
     "nav.contact": "اتصل بنا",
     "nav.bookdemo": "احجز عرضاً تجريبياً",
     "nav.demos": "عروض",
-    "nav.einvoice": "2027",
+    "nav.einvoice": "الفوترة",
     "nav.leadership": "القيادة",
     "skip.link": "تخطي إلى المحتوى",
     "leadership.doc.title": "Automedon Leadership",
@@ -624,8 +710,10 @@ const translations = {
     "leader.houssem.role": "المدير المالي والشريك المؤسس",
 
     // Hero Section
-    "hero.title": "أوتوميدون: نظام التشغيل المتكامل لإدارة أساطيل تأجير السيارات الحديثة.",
-    "hero.subtitle": "توقف عن إدارة أعمالك بجداول البيانات. قم بأتمتة الحجوزات، تتبع حالة المركبات، ووسّع أسطولك مع منصة أوتوميدون الشاملة للإدارة.",
+    "hero.title": "أدِر وكالتك بذكاء. وضاعف مداخيلك.",
+    "hero.title.main": "أدِر وكالتك بذكاء.",
+    "hero.title.accent": "وضاعف مداخيلك.",
+    "hero.subtitle": "توقف عن إدارة أعمالك بجداول البيانات. قم بأتمتة الحجوزات، تتبع حالة المركبات، ووسّع أسطولك مع منصة أوتوميدون الشاملة.",
     "hero.cta.trial": "تجربة مجانية",
     "hero.cta.demo": "احجز عرضاً تجريبياً",
     "hero.proof": "عشرات وكالات التأجير في تونس تعتمد أوتوميدون بالفعل",
@@ -663,22 +751,39 @@ const translations = {
     // Demos / Video Showcase
     "demos.label": "في حركة",
     "demos.title": "شاهد أوتوميدون أثناء العمل",
-    "demos.subtitle": "اكتشف بالفيديو كيف يبسّط أوتوميدون عقودك وفواتيرك.",
+    "demos.subtitle": "اكتشف بالفيديو كيف يبسّط أوتوميدون عقودك ويقود أقوى نظام فوترة لوكالات كراء السيارات في تونس.",
     "demos.contract.tag": "العقود الرقمية",
     "demos.contract.title": "العقد الإلكتروني أوتوميدون",
     "demos.contract.desc": "صورة العقد → حجز تلقائي عبر الذكاء الاصطناعي. لا مزيد من الإدخال اليدوي.",
-    "demos.invoice.tag": "فوترة احترافية",
+    "demos.invoice.tag": "الفوترة رقم 1 في تونس",
     "demos.invoice.title": "فاتورة برو",
-    "demos.invoice.desc": "نظام فوترة متقدم وقابل للتخصيص، مدمج بالكامل مع أسطولك.",
+    "demos.invoice.desc": "أقوى محرك فوترة في تونس لوكالات كراء السيارات: تحويل فوري TTC ⇄ HT، أداء 19%، معلوم طابع الكراء 2 د.ت/يوم وتصدير PDF A4 فوري.",
 
-    // AETHON
+    // AETHON & Automedon Shield
+    "aethon.label": "الذكاء الاصطناعي والأمان",
     "aethon.title": "AETHON، مساعد الذكاء الاصطناعي في قلب أوتوميدون",
-    "aethon.description": "اطرح أسئلتك بأسلوبك المعتاد. يتصل AETHON بكل وحدات أوتوميدون ويستند إلى بيانات وكالتك، من الحجوزات وإدارة الأسطول إلى الصيانة والشؤون المالية.",
-    "aethon.examples": "أمثلة على الأسئلة",
+    "aethon.description": "اطرح أسئلتك بأسلوبك المعتاد. يتصل AETHON لحظياً بكل وحدات أوتوميدون ويستند إلى بيانات وكالتك الفعلية، من الحجوزات والأسطول إلى الصيانة والمالية.",
+    "aethon.examples": "جرّب سؤالاً تشغيلياً",
     "aethon.question.availability": "ما السيارات المتاحة غدًا؟",
+    "aethon.answer.availability": "5 سيارات جاهزة غدًا ابتداءً من 08:00 — منها سيارتا Volkswagen Golf 8 وسيارة Peugeot 308 مفحوصة دون أي تضارب في المواعيد.",
     "aethon.question.maintenance": "ما أعمال الصيانة المقررة هذا الأسبوع؟",
+    "aethon.answer.maintenance": "عمليتان مبرمجتان: تغيير زيت Hyundai i20 (248 TN 2808) يوم الخميس وفحص إطارات Seat Leon يوم الجمعة.",
     "aethon.question.invoices": "ما الفواتير التي لم تُسدَّد بعد؟",
+    "aethon.answer.invoices": "3 فواتير شركات قيد التحصيل بقيمة إجمالية 1 340,000 د.ت — تذكير PDF جاهز للإرسال بنقرة واحدة.",
     "aethon.cta": "شاهد عرضًا توضيحيًا لـ AETHON",
+
+    "shield.chip": "محمي عبر Automedon Shield",
+    "shield.badge": "Automedon Shield™ · حماية متقدمة",
+    "shield.title": "طبقة حماية متعددة المستويات مصمّمة لتأمين جميع بيانات وكالتك بالكامل",
+    "shield.description": "عقودك وبطاقات تعريف حرفائك وأسعارك ومداخيلك هي أثمن أصولك. يحصّن Automedon Shield كل عملية ويطوّق AETHON لضمان سرية مطلقة.",
+    "shield.p1.title": "تشفير شامل من الطرف إلى الطرف",
+    "shield.p1.desc": "حماية تشفيرية متقدمة أثناء النقل والتخزين للعقود والفواتير وبطاقات التعريف ورخص السياقة.",
+    "shield.p2.title": "عزل صارم لكل وكالة",
+    "shield.p2.desc": "فصل محكم لقاعدة البيانات يضمن بقاء أسطولك وحرفائك ورقم معاملاتك معزولين بنسبة 100%.",
+    "shield.p3.title": "ذكاء خاص · صفر تسريب",
+    "shield.p3.desc": "يحلّل AETHON بيانات وكالتك المصرّح بها فقط دون أي مشاركة خارجية أو تدريب لنماذج عامة.",
+    "shield.p4.title": "صلاحيات دقيقة وسجل تتبّع",
+    "shield.p4.desc": "تحكم دقيق حسب الدور (مسير، عون استقبال، محاسب) مع توثيق زمني لكل العمليات الحساسة.",
 
     // Flight tracking
     "flight.title": "تابع رحلات عملائك الجوية",
@@ -690,31 +795,51 @@ const translations = {
     "flight.scheduled": "الوصول المجدول",
     "flight.estimated": "الوصول المقدّر",
 
-    // E-Invoicing 2027
-    "einvoice.label": "الامتثال الضريبي",
-    "einvoice.title": "استعد للفوترة الإلكترونية الإجبارية 2027",
-    "einvoice.subtitle": "تتجه تونس نحو الفوترة الإلكترونية الإجبارية. أوتوميدون يرافقك منذ اليوم لتبقى ممتثلاً دون أي ضغط أو مفاجآت في اللحظة الأخيرة.",
-    "einvoice.point1": "فواتير مُنشأة تلقائياً بالصيغة المتوافقة",
-    "einvoice.point2": "أرشفة رقمية آمنة، متاحة في أي وقت",
-    "einvoice.point3": "تحديثات تلقائية مع تطور التشريعات",
-    "einvoice.point4": "صفر أوراق، صفر مخاطر عدم الامتثال",
-    "einvoice.cta": "جهّز وكالتي",
+    // Facture Pro & E-Invoicing 2027
+    "einvoice.label": "فاتورة برو · المرجع رقم 1 في تونس",
+    "einvoice.title": "أفضل نظام فوترة في تونس لوكالات كراء السيارات",
+    "einvoice.subtitle": "مصمّم بدقة المليم خصيصاً لجبائية وكالات كراء السيارات في تونس — وجاهز منذ اليوم للفوترة الإلكترونية الإجبارية 2027 (TTN / El Fatoora). حوّل أي عقد أو حساب شركة إلى فاتورة متكاملة في ثوانٍ.",
+    "einvoice.point1.title": "جبائية كراء السيارات في تونس مدمجة 100%",
+    "einvoice.point1": "احتساب آلي دقيق بالمليم: الأداء على القيمة المضافة (19%)، الطابع الجبائي (1,000 د.ت)، معلوم طابع الكراء (2 د.ت/يوم) والمعرّف الجبائي.",
+    "einvoice.point2.title": "تحويل فوري TTC ⇄ HT وتجميع عقود الشركات",
+    "einvoice.point2": "أدخل السعر المتفق عليه بـ TTC أو HT واجمع حجوزات متعددة في فاتورة موحّدة للشركات أو الأفراد.",
+    "einvoice.point3.title": "محرّر فواتير A4 مخصّص وتصدير PDF عالي الدقة",
+    "einvoice.point3": "شعار وكالتك والختم والإمضاء والمعطيات الجبائية مدمجة مسبقاً ومترابطة 100% مع الأسطول والمقابيض.",
+    "einvoice.point4.title": "جاهز للفوترة الإلكترونية الإجبارية 2027 (TTN)",
+    "einvoice.point4": "صيغة مطابقة لشبكة تونس للتجارة (Tunisie TradeNet)، أرشفة رقمية آمنة وتحديثات تشريعية تلقائية.",
+    "einvoice.cta": "جرّب فاتورة برو في عرض مباشر",
+    "einvoice.cta.video": "شاهد فيديو فاتورة برو",
+    "einvoice.mock.aria": "معاينة تفاعلية لنظام فاتورة برو أوتوميدون",
+    "einvoice.mock.editor": "فاتورة برو · معاينة حية",
+    "einvoice.mock.mode": "طريقة الاحتساب",
+    "einvoice.mock.stamp_btn": "+ طابع 2 د.ت/يوم",
+    "einvoice.mock.facture": "فاتورة",
+    "einvoice.mock.contract": "عقد #RES-0348 · 13 يوماً",
+    "einvoice.mock.rate_ttc": "100,000 DT/j TTC",
+    "einvoice.mock.rate_ht": "85,000 DT/j H.T",
+    "einvoice.mock.ht": "المجموع دون أداء (H.T)",
+    "einvoice.mock.tva": "الأداء TVA (19%)",
+    "einvoice.mock.daily_stamp": "طابع الكراء (2 د.ت × 13ي)",
+    "einvoice.mock.fiscal_stamp": "الطابع الجبائي",
+    "einvoice.mock.ttc": "المجموع الجملي (T.T.C)",
+    "einvoice.mock.pdf": "PDF A4 · ختم وإمضاء",
+    "einvoice.mock.ttn": "جاهز لـ TTN 2027",
 
     // Features Section (on-page)
     "features.title": "منصة واحدة. كل شيء مضمّن.",
-    "features.subtitle": "يجمع أوتوميدون نشاطك بالكامل ويؤتمته ويحسّنه في منصة واحدة.",
+    "features.subtitle": "يجمع أوتوميدون نشاطك بالكامل ويؤتمته ويحميه في منصة واحدة.",
     "features.fleet.title": "إدارة الأسطول",
     "features.fleet.desc": "تابع كل مركبة: التوفر، الحالة، الاستعمال والحالة التشغيلية في الوقت الفعلي.",
     "features.bookings.title": "حجوزات مبسّطة",
     "features.bookings.desc": "أدِر حجوزاتك في بضع نقرات، دون لبس ولا إدخال مزدوج.",
     "features.contracts.title": "عقود ذكية",
     "features.contracts.desc": "أنشئ عقودك وأدرها تلقائياً بتدفّق رقمي احترافي.",
-    "features.billing.title": "فوترة متقدمة",
-    "features.billing.desc": "أنشئ فواتير احترافية ومخصّصة وأرسلها تلقائياً.",
+    "features.billing.title": "فاتورة برو تونس",
+    "features.billing.desc": "المرجع الأول لفوترة كراء السيارات في تونس: TTC ⇄ HT، طابع 2 د.ت/يوم، عقود شركات ومطابقة TTN 2027.",
     "features.analytics.title": "تحليلات وأداء",
     "features.analytics.desc": "شاهد الإيرادات والأداء وفرص النمو من لوحة تحكم واحدة.",
-    "features.dashboard.title": "لوحة تحكم مركزية",
-    "features.dashboard.desc": "ادخل إلى وكالتك كاملة من هاتفك أو حاسوبك، أينما كنت.",
+    "features.dashboard.title": "حماية Automedon Shield ووصول شامل",
+    "features.dashboard.desc": "أدِر وكالتك من الهاتف أو الحاسوب تحت حماية التشفير والعزل التام عبر Automedon Shield.",
 
     "why.label": "لماذا أوتوميدون",
     "why.title": "ليس مجرد أداة. إنه رافعة نمو.",
@@ -860,6 +985,7 @@ const translations = {
     "contact.message": "الرسالة*",
     "contact.message.placeholder": "اكتب رسالتك هنا",
     "contact.button": "إرسال",
+    "contact.tabs": "نماذج الاتصال",
     "contact.tab.simple": "اتصال",
     "contact.tab.demo": "طلب عرض تجريبي",
     "contact.intro.title": "سؤال؟ تحتاج عرضاً تجريبياً؟",
@@ -918,17 +1044,23 @@ function setLanguage(lang) {
     const key = element.getAttribute('data-i18n');
     if (!dict[key]) return;
     if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') return;
-    element.textContent = dict[key];
+    if (element.textContent !== dict[key]) {
+      element.textContent = dict[key];
+    }
   });
 
   document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
     const key = element.getAttribute('data-i18n-placeholder');
-    if (dict[key]) element.placeholder = dict[key];
+    if (dict[key] && element.placeholder !== dict[key]) {
+      element.placeholder = dict[key];
+    }
   });
 
   document.querySelectorAll('[data-i18n-aria]').forEach(element => {
     const key = element.getAttribute('data-i18n-aria');
-    if (dict[key]) element.setAttribute('aria-label', dict[key]);
+    if (dict[key] && element.getAttribute('aria-label') !== dict[key]) {
+      element.setAttribute('aria-label', dict[key]);
+    }
   });
 
   const currentLangDisplay = document.getElementById('currentLang');
@@ -950,6 +1082,7 @@ function setLanguage(lang) {
   if (prevDir !== newDir) {
     document.dispatchEvent(new CustomEvent('directionchange', { detail: { dir: newDir, lang } }));
   }
+  document.dispatchEvent(new CustomEvent('languagechange', { detail: { lang, dir: newDir } }));
 }
 
 function initLanguageSwitcher() {
